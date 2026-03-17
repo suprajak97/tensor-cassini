@@ -6,8 +6,8 @@ const MovieGrid = ({ movies, onMovieClick, watchlist, onToggleWatchlist, onLoadM
     <div className="container" style={{ paddingBottom: '4rem' }}>
       <div style={{ 
         display: 'grid', 
-        gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', 
-        gap: '2rem',
+        gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', 
+        gap: 'var(--container-padding)',
         marginBottom: '3rem'
       }}>
         {movies.map(movie => (

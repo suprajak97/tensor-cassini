@@ -68,7 +68,7 @@ const Header = ({ activeTab, onTabChange, onOpenAuth }) => {
         </nav>
 
         {user ? (
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', borderLeft: '1px solid var(--glass-border)', paddingLeft: '1.5rem' }}>
+          <div className="auth-section" style={{ display: 'flex', alignItems: 'center', gap: '1rem', borderLeft: '1px solid var(--glass-border)', paddingLeft: '1.5rem' }}>
             <span style={{ fontSize: '0.85rem', fontWeight: '600', color: 'white' }}>{user.name}</span>
             <button 
               onClick={logout}
@@ -96,36 +96,62 @@ const Header = ({ activeTab, onTabChange, onOpenAuth }) => {
             </button>
           </div>
         ) : (
-          <button 
-            onClick={onOpenAuth}
-            style={{
-              padding: '0.5rem 1.2rem',
-              background: 'white',
-              color: 'black',
-              borderRadius: '10px',
-              fontWeight: '700',
-              fontSize: '0.9rem',
-              boxShadow: '0 0 20px rgba(59, 130, 246, 0.3)',
-              transition: 'var(--transition-fast)'
-            }}
-            onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.05)')}
-            onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
-          >
-            Sign In
-          </button>
+          <div className="auth-section" style={{ display: 'flex', borderLeft: '1px solid var(--glass-border)', paddingLeft: '1.5rem' }}>
+            <button 
+              onClick={onOpenAuth}
+              style={{
+                padding: '0.5rem 1.2rem',
+                background: 'white',
+                color: 'black',
+                borderRadius: '10px',
+                fontWeight: '700',
+                fontSize: '0.9rem',
+                boxShadow: '0 0 20px rgba(59, 130, 246, 0.3)',
+                transition: 'var(--transition-fast)'
+              }}
+              onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.05)')}
+              onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
+            >
+              Sign In
+            </button>
+          </div>
         )}
       </div>
 
       <style>{`
+        @media (max-width: 768px) {
+          header {
+            padding: 0.6rem 1.2rem !important;
+            margin: 0.5rem auto !important;
+            width: calc(100% - 1.5rem) !important;
+          }
+          .logo {
+            font-size: 1.2rem !important;
+          }
+        }
+
         @media (max-width: 640px) {
           header {
             flex-direction: column;
             gap: 1rem;
-            padding: 1.5rem !important;
+            padding: 1.2rem !important;
           }
           nav {
             width: 100%;
             justify-content: center;
+            gap: 0.2rem !important;
+          }
+          nav button {
+            padding: 0.4rem 0.6rem !important;
+            font-size: 0.8rem !important;
+          }
+          .auth-section {
+            width: 100%;
+            justify-content: center;
+            border-left: none !important;
+            padding-left: 0 !important;
+            border-top: 1px solid var(--glass-border);
+            padding-top: 0.8rem;
           }
         }
       `}</style>

@@ -99,17 +99,17 @@ const MovieModal = ({ movie, onClose }) => {
           }}></div>
         </div>
 
-        <div style={{ padding: '2.5rem', marginTop: '-2rem', position: 'relative', zIndex: 1 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '1.5rem', gap: '2rem' }}>
+        <div className="modal-content" style={{ padding: '2.5rem', marginTop: '-2rem', position: 'relative', zIndex: 1 }}>
+          <div className="modal-grid-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '1.5rem', gap: '2rem' }}>
             <div>
-              <h2 style={{ fontSize: '2.5rem', fontWeight: '800', lineHeight: '1.1', marginBottom: '0.8rem' }}>{movie.title}</h2>
+              <h2 className="modal-title" style={{ fontSize: '2.5rem', fontWeight: '800', lineHeight: '1.1', marginBottom: '0.8rem' }}>{movie.title}</h2>
               <div style={{ display: 'flex', gap: '1.2rem', color: 'var(--text-secondary)', fontSize: '0.95rem', fontWeight: '500' }}>
                 <span>{movie.release_date}</span>
                 <span>•</span>
                 <span>{movie.original_language.toUpperCase()}</span>
               </div>
             </div>
-            <div style={{ textAlign: 'right', display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
+            <div className="rating-box" style={{ textAlign: 'right', display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
               <span style={{ color: '#fbbf24', fontSize: '1.5rem', fontWeight: '800' }}>★ {movie.vote_average.toFixed(1)}</span>
               <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Rating</span>
             </div>
@@ -128,9 +128,17 @@ const MovieModal = ({ movie, onClose }) => {
         .animate-scale-up { animation: scaleUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
         .modal-close-btn:hover { background: rgba(0,0,0,0.8); transform: rotate(90deg); }
         
+        @media (max-width: 768px) {
+          .modal-content { padding: 1.5rem !important; }
+          .modal-title { font-size: 1.8rem !important; }
+          .modal-grid-header { flex-direction: column; align-items: flex-start !important; gap: 1rem; }
+          .rating-box { text-align: left !important; align-items: flex-start !important; }
+        }
+
         @media (max-width: 640px) {
           .glass-panel { max-height: 100vh; border-radius: 0; }
-          h2 { fontSize: '1.8rem' !important; }
+          .modal-title { font-size: 1.5rem !important; }
+          .modal-content { padding: 1.2rem !important; }
         }
       `}</style>
     </div>
